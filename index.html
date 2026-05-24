@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Престиж предпринимательства в России | Исследование</title>
+  <style>
+    /* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #05070a;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: #eef2ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1219;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c3e66;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4f7eb3;
+    }
+
+    /* typography */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #ffffff, #9bb8e6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    section {
+      padding: 5rem 0;
+      position: relative;
+    }
+
+    /* glassmorphism */
+    .glass-card {
+      background: rgba(15, 25, 45, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(72, 120, 255, 0.2);
+      border-radius: 2rem;
+      transition: transform 0.3s ease, border-color 0.2s;
+    }
+    .glass-card:hover {
+      border-color: rgba(0, 180, 255, 0.5);
+      transform: translateY(-5px);
+    }
+
+    /* gradient backgrounds */
+    .gradient-bg {
+      background: radial-gradient(circle at 20% 30%, rgba(10, 20, 50, 0.9), #010101);
+    }
+
+    /* ЯРКАЯ КНОПКА */
+    .btn-primary {
+      display: inline-block;
+      padding: 1rem 2.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      background: linear-gradient(95deg, #2b6ef0, #9d4edd);
+      color: white;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      box-shadow: 0 8px 20px rgba(0, 100, 255, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(43, 110, 240, 0.5);
+      background: linear-gradient(95deg, #3a7af5, #b05eff);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 0.8rem 1.8rem;
+      border: 1px solid rgba(0, 200, 255, 0.6);
+      border-radius: 2.5rem;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      color: white;
+      font-weight: 500;
+      transition: 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      background: #0af3;
+      border-color: #0af;
+      box-shadow: 0 0 12px #0af3;
+    }
+
+    /* NAVBAR + BURGER */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(5, 7, 10, 0.75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(72, 120, 255, 0.2);
+      padding: 1rem 2rem;
+    }
+    .nav-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(130deg, #fff, #4c9aff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #eef2ff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #6bb5ff;
+    }
+    .burger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 6px;
+    }
+    .burger span {
+      width: 28px;
+      height: 2px;
+      background: white;
+      transition: 0.3s;
+    }
+
+    /* ---------- АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ ---------- */
+    @media (max-width: 900px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      section {
+        padding: 4rem 0;
+      }
+      .navbar {
+        padding: 0.8rem 1.2rem;
+      }
+      .logo {
+        font-size: 1.2rem;
+        white-space: normal;
+        word-break: keep-all;
+        line-height: 1.2;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .burger {
+        display: flex;
+      }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        flex-direction: column;
+        background: rgba(8, 12, 24, 0.95);
+        backdrop-filter: blur(16px);
+        width: 250px;
+        padding: 2rem;
+        border-radius: 1.5rem;
+        gap: 1.5rem;
+        transition: 0.4s;
+        border: 1px solid rgba(72,120,255,0.3);
+      }
+      .nav-links.active {
+        right: 1rem;
+      }
+      .hero h1 {
+        font-size: clamp(1.6rem, 6vw, 2.8rem);
+        word-break: break-word;
+        hyphens: auto;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .btn-primary {
+        padding: 0.8rem 1.6rem;
+        font-size: 0.9rem;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .stat-card {
+        padding: 1.5rem;
+      }
+      .timeline {
+        flex-direction: column;
+      }
+      .timeline-item {
+        min-width: auto;
+      }
+      .split-arguments {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .qualities-grid {
+        grid-template-columns: 1fr;
+      }
+      .glass-card {
+        padding: 1.5rem !important;
+      }
+      /* улучшаем прогресс-бары на мобилках */
+      .progress-label {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+      }
+    }
+
+    /* для совсем маленьких экранов (<=480px) */
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 1rem;
+      }
+      .hero h1 {
+        font-size: 1.5rem;
+        line-height: 1.3;
+      }
+      .hero-content {
+        margin-top: 2rem;
+      }
+      .stat-number {
+        font-size: 2.5rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+      }
+      .arg-card, .glass-card {
+        border-radius: 1.5rem;
+      }
+      .btn-primary {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    /* hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at 30% 40%, #0a1128, #000000);
+      z-index: -2;
+    }
+    .hero .glow {
+      position: absolute;
+      width: 60%;
+      height: 60%;
+      background: radial-gradient(circle, #1e3c72 0%, transparent 80%);
+      filter: blur(80px);
+      top: 20%;
+      left: 20%;
+      z-index: -1;
+    }
+    .hero-content {
+      max-width: 800px;
+      animation: fadeUp 1s ease;
+      width: 100%;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 7vw, 5rem);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      word-break: break-word;
+      hyphens: auto;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #b9c7e0;
+      margin-bottom: 2rem;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* stats cards grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .stat-card {
+      background: rgba(10, 18, 32, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid #2c3e6640;
+      transition: 0.25s;
+    }
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #fff, #60a5fa);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    /* исправление для цветных эмодзи: сброс градиента и цвета */
+    .stat-number.emoji {
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color: inherit;   /* сохраняем оригинальный цвет эмодзи */
+      font-weight: normal;
+    }
+
+    /* timeline */
+    .timeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    .timeline-item {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(0, 0, 0, 0.4);
+      border-left: 3px solid #3b82f6;
+      padding: 1.2rem;
+      border-radius: 1rem;
+    }
+
+    /* progress bars */
+    .progress-bar-container {
+      margin: 1rem 0;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .progress-bg {
+      background: #1e293b;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 12px;
+      background: linear-gradient(90deg, #3b82f6, #a855f7);
+      border-radius: 20px;
+      transition: width 1.2s cubic-bezier(0.22, 0.97, 0.36, 1);
+    }
+
+    .qualities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+    .quality-card {
+      background: rgba(15, 25, 45, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.5rem;
+      transition: all 0.2s;
+    }
+
+    .split-arguments {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .arg-card {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+    }
+
+    footer {
+      background: #020308;
+      padding: 2rem 0;
+      border-top: 1px solid #1e293b;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">ИНДЕКС ПРЕДПРИНИМАТЕЛЬСТВА</div>
+    <div class="burger" id="burgerMenu">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Главная</a></li>
+      <li><a href="#relevance">Актуальность</a></li>
+      <li><a href="#history">История</a></li>
+      <li><a href="#importance">Значимость</a></li>
+      <li><a href="#survey">Опрос</a></li>
+      <li><a href="#qualities">Качества</a></li>
+      <li><a href="#arguments">За/Против</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero -->
+  <section id="hero" class="hero">
+    <div class="hero-bg"></div>
+    <div class="glow"></div>
+    <div class="container hero-content">
+      <h1>Престижно ли быть предпринимателем <span style="color:#3b82f6">сегодня в России?</span></h1>
+      <p>Исследование общественного восприятия, молодёжных ориентиров и реальных факторов успеха в эпоху перемен.</p>
+      <a href="#survey" class="btn-primary">Узнать результаты →</a>
+    </div>
+  </section>
+
+  <!-- Актуальность -->
+  <section id="relevance" class="gradient-bg">
+    <div class="container reveal">
+      <h2>Актуальность исследования</h2>
+      <div class="glass-card" style="padding: 2rem;">
+        <p style="font-size: 1.2rem;">В условиях динамичной экономики и санкционного давления предприниматели создают рабочие места, внедряют инновации и снижают сырьевую зависимость. Престиж профессии напрямую влияет на молодёжные карьерные траектории. Исследование отвечает на вопрос: почему, несмотря на господдержку, в массовом сознании предпринимательство уступает госслужбе?</p>
+        <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+          <span style="background:#1e293b; padding:0.3rem 0.9rem; border-radius:30px;">🏭 более 6 млн ИП и МСП</span>
+          <span style="background:#1e293b; padding:0.3rem 0.9rem; border-radius:30px;">📈 рост внутреннего производства</span>
+          <span style="background:#1e293b; padding:0.3rem 0.9rem; border-radius:30px;">🧠 молодёжный ценностный конфликт</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- История предпринимательства -->
+  <section id="history">
+    <div class="container reveal">
+      <h2>Эволюция понятия «предприниматель»</h2>
+      <div class="timeline">
+        <div class="timeline-item"><strong>Древний Рим/Греция</strong><br>Купцы, коммерческая деятельность</div>
+        <div class="timeline-item"><strong>1576 г.</strong><br>Лицо, заключающее контракт с монархом</div>
+        <div class="timeline-item"><strong>XVIII в. (Кантильон)</strong><br>Действие в условиях неопределённости, носитель риска</div>
+        <div class="timeline-item"><strong>Сэй (XIX в.)</strong><br>Организатор производства, координатор ресурсов</div>
+        <div class="timeline-item"><strong>XX в. (Хайек, Кирцнер)</strong><br>Бдительность, рыночное равновесие</div>
+        <div class="timeline-item"><strong>Современность</strong><br>Инноваторы, социальные предприниматели, стартап-культура</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Важность предпринимательства -->
+  <section id="importance">
+    <div class="container reveal">
+      <h2>Экономическая & социальная значимость</h2>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-number">+6 млн</div><div>ИП и малых предприятий в России (2024)</div><div style="font-size:0.8rem; margin-top:0.5rem;">источник: реестр МСП</div></div>
+        <div class="stat-card"><div class="stat-number emoji">✔️</div><div>Создание рабочих мест<br>“Эффект Шумпетера”</div></div>
+        <div class="stat-card"><div class="stat-number emoji">📈</div><div>Рост ВВП & накопление капитала<br>мобилизация сбережений</div></div>
+        <div class="stat-card"><div class="stat-number emoji">🏆</div><div>Повышение уровня жизни<br>инновации и доступность товаров</div></div>
+      </div>
+      <div style="margin-top: 2rem; background: rgba(0,0,0,0.4); border-radius: 1.5rem; padding: 1.5rem;">
+        <p>«Предприниматели способствуют снижению зависимости от сырья и укреплению национальной экономики, создавая условия для процветания общества»</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Анализ опроса студентов -->
+  <section id="survey">
+    <div class="container reveal">
+      <h2>Опрос студентов: престиж предпринимательства</h2>
+      <div class="glass-card" style="padding: 2rem;">
+        <p style="margin-bottom: 1.5rem;"><strong>Выборка:</strong> 50 студентов-юристов 1 курса, Колледж АлтГУ.</p>
+        <div class="progress-bar-container">
+          <div class="progress-label"><span>✅ Безусловно престижная</span><span id="percent1">24%</span></div>
+          <div class="progress-bg"><div class="progress-fill" id="fill1" style="width:0%"></div></div>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-label"><span>🟡 Скорее престижная, чем нет</span><span id="percent2">54%</span></div>
+          <div class="progress-bg"><div class="progress-fill" id="fill2" style="width:0%"></div></div>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-label"><span>⚪ Затрудняюсь / зависит от факторов</span><span id="percent3">22%</span></div>
+          <div class="progress-bg"><div class="progress-fill" id="fill3" style="width:0%"></div></div>
+        </div>
+        <div style="margin-top: 1.8rem;"><p><strong>0%</strong> опрошенных назвали профессию «непрестижной». Престиж признают 78% (сумма первых двух категорий). При этом каждый пятый отмечает условность.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Качества успешного предпринимателя -->
+  <section id="qualities">
+    <div class="container reveal">
+      <h2>Ключевые качества успешного бизнес-лидера</h2>
+      <div class="qualities-grid" id="qualitiesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Аргументы за и против -->
+  <section id="arguments">
+    <div class="container reveal">
+      <h2>Факторы престижа: голос молодёжи</h2>
+      <div class="split-arguments">
+        <div class="arg-card glass-card">
+          <h3 style="color:#60a5fa;">✓ Аргументы “ЗА” престиж</h3>
+          <ul style="margin-top: 1rem; list-style: none;">
+            <li>🔹 Свобода и самореализация — «быть хозяином своей судьбы»</li>
+            <li>🔹 Материальный успех и независимость</li>
+            <li>🔹 Созидательная роль: создание рабочих мест, продуктов, прогресс</li>
+            <li>🔹 Вызов и личностный рост — доказательство состоятельности</li>
+          </ul>
+        </div>
+        <div class="arg-card glass-card">
+          <h3 style="color:#f87171;">✖ Факторы, ограничивающие престиж</h3>
+          <ul style="margin-top: 1rem; list-style: none;">
+            <li>⚠️ Чрезмерный риск и нестабильность — «престижно, если ты успешен»</li>
+            <li>⚠️ Административные барьеры, давление проверок и налогов</li>
+            <li>⚠️ Эмоциональная цена, стресс, ответственность за других</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Итоговый вывод -->
+  <section>
+    <div class="container reveal">
+      <div style="background: linear-gradient(125deg, #071426, #000000); border-radius: 2rem; padding: 3rem 2rem; text-align: center;">
+        <h2 style="margin-bottom: 1rem;">Вывод исследования</h2>
+        <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Престиж предпринимательства в России находится в стадии формирования. Предпринимательский путь привлекателен для амбициозных молодых людей, но требует преодоления стереотипов о нестабильности и административных барьерах. Молодёжь ценит профессионализм, честность и ответственность. 78% студентов признают престиж, однако сильная зависимость от успеха и внешних условий не позволяет ему стать абсолютным. Для массового признания нужны стабильность и позитивный образ бизнесмена.</p>
+        <div style="margin-top: 2rem;"><a href="#hero" class="btn-outline">Вернуться к началу</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Исследовательский проект «Престижно ли быть предпринимателем сегодня в России?»</p>
+    <p style="margin-top:0.5rem; font-size:0.8rem;">На основе данных опроса студентов, ВЦИОМ, ФОМ, РАНХиГС и материалов Колледжа АлтГУ</p>
+  </div>
+</footer>
+
+<script>
+  // бургер-меню
+  const burger = document.getElementById('burgerMenu');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('active'));
+  });
+
+  // данные качеств из файла
+  const qualitiesData = [
+    { name: "Профессионализм и компетентность", percent: 88 },
+    { name: "Ответственность", percent: 86 },
+    { name: "Стрессоустойчивость", percent: 80 },
+    { name: "Честность / Порядочность", percent: 76 },
+    { name: "Лидерские качества", percent: 68 },
+    { name: "Стратегическое мышление", percent: 62 },
+    { name: "Коммуникабельность и умение договариваться", percent: 58 }
+  ];
+  const qualitiesGrid = document.getElementById('qualitiesGrid');
+  function renderQualities() {
+    qualitiesGrid.innerHTML = '';
+    qualitiesData.forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'quality-card';
+      card.innerHTML = `
+        <div style="font-weight:600; margin-bottom:0.5rem;">${q.name}</div>
+        <div class="progress-bar-container">
+          <div class="progress-bg"><div class="progress-fill quality-fill" data-target="${q.percent}" style="width:0%"></div></div>
+          <div style="text-align:right; font-size:0.8rem; margin-top:4px;">${q.percent}%</div>
+        </div>
+      `;
+      qualitiesGrid.appendChild(card);
+    });
+  }
+  renderQualities();
+
+  let animatedSurvey = false;
+  let animatedQualities = false;
+
+  function animateSurveyBars() {
+    if (animatedSurvey) return;
+    document.getElementById('fill1').style.width = '24%';
+    document.getElementById('fill2').style.width = '54%';
+    document.getElementById('fill3').style.width = '22%';
+    animatedSurvey = true;
+  }
+  function animateQualityBars() {
+    if (animatedQualities) return;
+    const fills = document.querySelectorAll('.quality-fill');
+    fills.forEach(fill => {
+      const target = fill.getAttribute('data-target');
+      fill.style.width = target + '%';
+    });
+    animatedQualities = true;
+  }
+
+  const revealElements = document.querySelectorAll('.reveal');
+  const surveySection = document.getElementById('survey');
+  const qualitiesSection = document.getElementById('qualities');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target === surveySection || surveySection.contains(entry.target)) {
+          animateSurveyBars();
+        }
+        if (entry.target === qualitiesSection || qualitiesSection.contains(entry.target)) {
+          animateQualityBars();
+        }
+      }
+    });
+  }, { threshold: 0.25 });
+
+  revealElements.forEach(el => observer.observe(el));
+  observer.observe(surveySection);
+  observer.observe(qualitiesSection);
+  
+  // легкий параллакс на hero
+  document.addEventListener('mousemove', (e) => {
+    const glow = document.querySelector('.hero .glow');
+    if (glow) {
+      const x = (e.clientX / window.innerWidth) * 40;
+      const y = (e.clientY / window.innerHeight) * 40;
+      glow.style.transform = `translate(${x * 0.05}px, ${y * 0.05}px)`;
+    }
+  });
+
+  // плавный скролл для всех якорей
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if(targetId === "#") return;
+      const target = document.querySelector(targetId);
+      if(target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  window.addEventListener('load', () => {
+    const surveyRect = surveySection.getBoundingClientRect();
+    if (surveyRect.top < window.innerHeight-100) animateSurveyBars();
+    const qualityRect = qualitiesSection.getBoundingClientRect();
+    if (qualityRect.top < window.innerHeight-100) animateQualityBars();
+  });
+</script>
+</body>
+</html>
